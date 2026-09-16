@@ -1,48 +1,65 @@
-# 🏗️ Mimari & Geliştirici Rehberi
+# 🏗️ Mimari & Protokol Özellikleri
 
 <p align="center">
   <a href="Architecture-and-Development"><b>🇬🇧 English</b></a> •
   <a href="Architecture-and-Development-TR"><b>🇹🇷 Türkçe</b></a>
 </p>
 
-Bu belge, Mac Remote projesine katkıda bulunmak veya kaynak koddan derlemek isteyen geliştiriciler için sistem mimarisini ve protokollerini açıklar.
+Bu belge, Mac Remote'un çok platformlu iç mimarisini, ağ protokollerini ve veri yapılarını ayrıntılı olarak açıklar.
 
 ---
 
-## 🏛️ Sistem Mimarisi
+## 🏛️ Sisteme Genel Bakış
 
 ```mermaid
 graph TD
-    subgraph Android İstemcisi ["Android İstemcisi (Jetpack Compose)"]
-        UI[Dokunmatik Yüzey / Hareketler]
-        Discovery[DiscoveryManager (mDNS NsdManager)]
-        WSClient[WebSocketClient (OkHttp)]
-        UI --> WSClient
-        Discovery --> WSClient
+    subgraph iOS İstemci ["iOS İstemcisi (SwiftUI)"]
+        iOS_UI[Touchpad Ekranı / Hareketler]
+        iOS_Discovery[Bonjour Tarayıcı (Network.framework)]
+        iOS_WS[WebSocketClient (URLSessionWebSocketTask)]
+        iOS_UI --> iOS_WS
+        iOS_Discovery --> iOS_WS
     end
 
-    subgraph macOS Sunucusu ["macOS Sunucusu (PyQt6 + Asyncio)"]
-        WSServer[WebSocket Sunucusu (Port 8080)]
-        mDNS[Zeroconf Servisi (_macremote._tcp)]
-        InputCtrl[Girdi Yöneticisi (Quartz & CoreGraphics)]
+    subgraph Android İstemci ["Android İstemcisi (Jetpack Compose)"]
+        Droid_UI[Touchpad Ekranı / Hareketler]
+        Droid_Discovery[Keşif Yöneticisi (mDNS NsdManager)]
+        Droid_WS[WebSocketClient (OkHttp)]
+        Droid_UI --> Droid_WS
+        Droid_Discovery --> Droid_WS
+    end
+
+    subgraph macOS Sunucu ["macOS Sunucusu (PyQt6 + Asyncio)"]
+        WSServer[WebSocket Sunucusu (Port 8765)]
+        mDNS[Zeroconf / Bonjour Yayını (_macremote._tcp)]
+        InputCtrl[Girdi Yöneticisi (CoreGraphics & Quartz)]
         ScreenCap[Ekran Yakalama (MSS / CoreGraphics)]
-        Tunnel[PyNgrok Köprüsü]
+        Tunnel[PyNgrok Şifreli Tünel Köprüsü]
         
         WSServer --> InputCtrl
         WSServer --> ScreenCap
         Tunnel -.-> WSServer
     end
 
-    WSClient <==>|JSON Mesajları + JPEG Kareleri| WSServer
+    iOS_WS <==>|JSON Mesajları + İkili JPEG Kareleri| WSServer
+    Droid_WS <==>|JSON Mesajları + İkili JPEG Kareleri| WSServer
 ```
 
 ---
 
-## 📡 WebSocket Protokol Formatları
+## 📡 WebSocket Protokol Tanımı
 
-İstemci ve sunucu arasındaki tüm kontroller WebSocket üzerinden hafif JSON paketleriyle iletilir:
+Mobil istemciler ile macOS sunucusu arasındaki tüm kontrol iletişimi, **8765** portu üzerinden kalıcı bir WebSocket bağlantısı (`ws://` veya Ngrok ile `wss://`) ve hafif JSON yükleriyle gerçekleşir:
 
-### 1. Bağıl Fare Hareketi
+### 1. Kimlik Doğrulama El Sıkışması
+```json
+{
+  "type": "auth",
+  "pin": "4530"
+}
+```
+
+### 2. Bağıl Fare Hareketi
 ```json
 {
   "type": "mouse_move",
@@ -51,30 +68,19 @@ graph TD
 }
 ```
 
-### 2. Mutlak İmleç Konumu
-```json
-{
-  "type": "absolute_move",
-  "x": 0.452,
-  "y": 0.810
-}
-```
-
-### 3. Fare Tıklamaları
-```json
-{
-  "type": "mouse_click",
-  "button": "left",
-  "clicks": 1
-}
-```
+### 3. Tıklama ve Sürükleme
+- Sol Tık: `{"type": "mouse_click", "button": "left"}`
+- Sağ Tık: `{"type": "mouse_click", "button": "right"}`
+- Sürükleme Başlangıcı: `{"type": "mouse_drag_begin"}`
+- Sürükleme Hareketi: `{"type": "mouse_drag_move", "dx": 10.0, "dy": 5.0}`
+- Sürükleme Bitişi: `{"type": "mouse_drag_end"}`
 
 ### 4. Kaydırma
 ```json
 {
-  "type": "scroll",
+  "type": "mouse_scroll",
   "dx": 0.0,
-  "dy": 15.0
+  "dy": 3.5
 }
 ```
 
@@ -86,32 +92,20 @@ graph TD
 }
 ```
 
----
-
-## 🛠️ Kaynak Koddan Derleme
-
-### Android İstemcisi
-```bash
-cd android-app
-export JAVA_HOME="/path/to/jdk-17"
-
-# Debug APK derleme
-./gradlew assembleDebug
-
-# Release App Bundle (AAB) derleme
-./gradlew bundleRelease
+### 6. Medya ve Ses Kontrolleri
+```json
+{
+  "type": "media_control",
+  "action": "play_pause"
+}
 ```
+*(Desteklenen eylemler: `play_pause`, `next`, `previous`, `volume_up`, `volume_down`, `mute`, `forward_10s`, `rewind_10s`)*
 
-### macOS Sunucusu
-```bash
-cd mac-app
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-
-# Doğrudan çalıştırma
-python3 gui.py
-
-# Bağımsız .app paketi oluşturma
-python3 setup.py py2app
+### 7. Dinamik Ekran Kalite Kademeleri
+```json
+{
+  "type": "set_quality",
+  "quality": "1600p"
+}
 ```
+*(Seçenekler: `800p`, `1200p`, `1600p`, `2200p`)*

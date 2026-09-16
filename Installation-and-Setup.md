@@ -5,67 +5,68 @@
   <a href="Installation-and-Setup-TR"><b>🇹🇷 Türkçe</b></a>
 </p>
 
-
-This guide walks you through installing both the macOS host server application and the Android mobile client, as well as pairing them for the first time.
+This guide walks you through installing the macOS host server application, the iOS client (iPhone/iPad), and the Android mobile client, as well as pairing them for the first time.
 
 ---
 
 ## 1. macOS Server Installation
 
-### Step A: Download
-1. Head over to the [Mac Remote Releases](https://github.com/ibrahimtemur/mac-remote/releases) page.
-2. Download the latest `MacRemote-macOS.zip` archive.
-3. Double-click the zip archive to extract `Mac Remote.app`.
-4. Move `Mac Remote.app` into your `/Applications` folder.
+### Step A: Download & Install
+1. Head over to the [Mac Remote Releases](https://github.com/ibrahimtemur/mac-remote-app/releases/latest) page.
+2. Download the latest signed `MacRemote-v1.3.0.dmg` file.
+3. Open the `.dmg` file and drag **Mac Remote.app** into your `/Applications` folder.
+4. Launch **Mac Remote** from your Applications folder.
 
-### Step B: macOS Accessibility Permissions (Crucial!)
-In macOS, simulating mouse movement, clicks, and keyboard strokes requires Accessibility privileges:
-1. Open **Mac Remote.app**.
-2. If prompted, click **Open System Settings**.
-3. Go to **System Settings > Privacy & Security > Accessibility**.
-4. Enable the toggle next to **Mac Remote**.
-5. Once enabled, the indicator in Mac Remote will turn green: `✓ Accessibility: Granted` (`✓ Erişilebilirlik İzni: Verildi`).
-
-> [!IMPORTANT]
-> If Accessibility permission is not granted, the cursor and keyboard simulations will be blocked by macOS security policies.
+### Step B: macOS Permissions (Crucial!)
+To simulate mouse movements, clicks, keystrokes, and stream screen frames, macOS requires two permissions:
+1. **Accessibility:**
+   - Open **System Settings > Privacy & Security > Accessibility**.
+   - Enable the toggle next to **Mac Remote**.
+2. **Screen Recording:**
+   - Under **System Settings > Privacy & Security > Screen Recording**, ensure **Mac Remote** is allowed to stream your display.
+3. Once enabled, the indicators in Mac Remote will turn green: `✓ Accessibility: Granted`.
 
 ---
 
-## 2. Android Client Installation
+## 2. iOS Client Installation (iPhone & iPad)
 
-You have two options to install the Android app:
+1. Download Mac Remote via the Apple **App Store** or **TestFlight**.
+2. Launch the app on your iPhone or iPad.
+3. If prompted, grant Local Network access so the app can automatically discover your Mac via Bonjour.
 
-### Option 1: Google Play Store (Closed Testing / Public)
-1. Join the test group or download directly from Google Play.
-2. The app will receive automatic updates through the Play Store.
+---
+
+## 3. Android Client Installation
+
+### Option 1: Google Play Store
+Download directly from Google Play for automatic updates and background optimization.
 
 ### Option 2: Direct APK Download (GitHub Releases)
-1. On your Android device, download `MacRemote-Android.apk` from [GitHub Releases](https://github.com/ibrahimtemur/mac-remote/releases).
-2. Open the downloaded `.apk` and tap **Install** (Allow "Install Unknown Apps" if requested by your browser).
+1. On your Android device, download `MacRemote-Android-v1.3.0.apk` from [GitHub Releases](https://github.com/ibrahimtemur/mac-remote-app/releases/latest).
+2. Open the downloaded `.apk` and tap **Install** (allow "Install Unknown Apps" if prompted by your browser).
 
 ---
 
-## 3. Pairing for the First Time (Local Wi-Fi)
+## 4. Pairing for the First Time (Local Wi-Fi)
 
 ```mermaid
 sequenceDiagram
     autonumber
     actor User
-    participant Android as Android App
-    participant Mac as macOS Server (Port 8080)
+    participant Mobile as Mobile App (iOS / Android)
+    participant Mac as macOS Server (Port 8765)
     
     User->>Mac: Launch App & Click "Start Server"
-    Mac->>Mac: Display 4-digit PIN (e.g. 4530) & Broadcast mDNS
-    User->>Android: Launch App on same Wi-Fi
-    Android->>Android: Auto-discover Mac via mDNS
-    User->>Android: Tap Discovered Mac & Enter PIN
-    Android->>Mac: WebSocket Handshake with PIN
-    Mac-->>Android: Connection Authorized
-    Android->>User: Open Trackpad & Screen View
+    Mac->>Mac: Display 4-digit PIN & Broadcast Bonjour (_macremote._tcp)
+    User->>Mobile: Launch App on same Wi-Fi
+    Mobile->>Mobile: Auto-discover Mac via Bonjour / mDNS
+    User->>Mobile: Tap Discovered Mac & Enter PIN
+    Mobile->>Mac: Connect & Authenticate Handshake
+    Mac-->>Mobile: Authentication Accepted
+    Mobile->>Mac: Send Gestures / Touch / Keyboard Events
+    Mac-->>Mobile: Stream JPEG Display Frames (Mirroring)
 ```
 
-1. **Ensure same network:** Connect your Mac and your Android device to the **same Wi-Fi network**.
-2. **Start macOS Server:** Open Mac Remote on your Mac and click **Start Server** (`Sunucuyu Başlat`). A 4-digit security PIN will appear on screen.
-3. **Open Android App:** Launch Mac Remote on your phone.
-4. **Auto-Discovery:** Your Mac will automatically appear under **Discovered Mac Computers**.
-5. **Connect:** Tap on your Mac's name, enter the 4-digit PIN shown on your Mac, and tap **Connect**!
+1. Click **Start Server** on Mac Remote on your Mac. A 4-digit PIN will appear.
+2. Open the mobile app on the same Wi-Fi network. Your Mac will appear automatically under **Discovered Macs**.
+3. Tap your Mac, enter the 4-digit PIN, and start controlling!

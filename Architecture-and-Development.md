@@ -1,12 +1,11 @@
-# 🏗️ Architecture & Developer Guide
+# 🏗️ Architecture & Protocols Specification
 
 <p align="center">
   <a href="Architecture-and-Development"><b>🇬🇧 English</b></a> •
   <a href="Architecture-and-Development-TR"><b>🇹🇷 Türkçe</b></a>
 </p>
 
-
-This document details the internal architecture, network protocols, and build instructions for contributors and developers working on Mac Remote.
+This document details the internal multi-platform architecture, network protocols, and data structures for Mac Remote.
 
 ---
 
@@ -14,36 +13,53 @@ This document details the internal architecture, network protocols, and build in
 
 ```mermaid
 graph TD
+    subgraph iOS App ["iOS Client (SwiftUI)"]
+        iOS_UI[Touchpad Screen / Gestures]
+        iOS_Discovery[Bonjour Browser (Network.framework)]
+        iOS_WS[WebSocketClient (URLSessionWebSocketTask)]
+        iOS_UI --> iOS_WS
+        iOS_Discovery --> iOS_WS
+    end
+
     subgraph Android App ["Android Client (Jetpack Compose)"]
-        UI[Touchpad Screen / Gestures]
-        Discovery[DiscoveryManager (mDNS NsdManager)]
-        WSClient[WebSocketClient (OkHttp)]
-        UI --> WSClient
-        Discovery --> WSClient
+        Droid_UI[Touchpad Screen / Gestures]
+        Droid_Discovery[DiscoveryManager (mDNS NsdManager)]
+        Droid_WS[WebSocketClient (OkHttp)]
+        Droid_UI --> Droid_WS
+        Droid_Discovery --> Droid_WS
     end
 
     subgraph macOS Host ["macOS Server (PyQt6 + Asyncio)"]
-        WSServer[WebSocket Server (Port 8080)]
-        mDNS[Zeroconf Service (_macremote._tcp)]
-        InputCtrl[Input Controller (Quartz & CoreGraphics)]
+        WSServer[WebSocket Server (Port 8765)]
+        mDNS[Zeroconf / Bonjour Service (_macremote._tcp)]
+        InputCtrl[Input Controller (CoreGraphics & Quartz)]
         ScreenCap[Screen Capture (MSS / CoreGraphics)]
-        Tunnel[PyNgrok Bridge]
+        Tunnel[PyNgrok Encrypted Bridge]
         
         WSServer --> InputCtrl
         WSServer --> ScreenCap
         Tunnel -.-> WSServer
     end
 
-    WSClient <==>|JSON Messages + JPEG Frames| WSServer
+    iOS_WS <==>|JSON Messages + Binary JPEG Frames| WSServer
+    Droid_WS <==>|JSON Messages + Binary JPEG Frames| WSServer
 ```
 
 ---
 
 ## 📡 WebSocket Protocol Specification
 
-All control communications between client and server occur over a persistent WebSocket connection using lightweight JSON payloads:
+All control communications between mobile clients and the macOS server occur over a persistent WebSocket connection (`ws://` on LAN or `wss://` via Ngrok TLS) on port **8765** using lightweight JSON payloads:
 
-### 1. Relative Mouse Move
+### 1. Authentication Handshake
+```json
+{
+  "type": "auth",
+  "pin": "4530"
+}
+```
+
+### 2. Relative Mouse Move
 ```json
 {
   "type": "mouse_move",
@@ -52,32 +68,19 @@ All control communications between client and server occur over a persistent Web
 }
 ```
 
-### 2. Absolute Cursor Placement
-```json
-{
-  "type": "absolute_move",
-  "x": 0.452,
-  "y": 0.810
-}
-```
-*(Coordinates are normalized percentages between `0.0` and `1.0`).*
-
-### 3. Mouse Clicks
-```json
-{
-  "type": "mouse_click",
-  "button": "left",
-  "clicks": 1
-}
-```
-*(Supported `button` values: `"left"`, `"right"`, `"double"`).*
+### 3. Mouse Clicks & Dragging
+- Left Click: `{"type": "mouse_click", "button": "left"}`
+- Right Click: `{"type": "mouse_click", "button": "right"}`
+- Drag Begin: `{"type": "mouse_drag_begin"}`
+- Drag Move: `{"type": "mouse_drag_move", "dx": 10.0, "dy": 5.0}`
+- Drag End: `{"type": "mouse_drag_end"}`
 
 ### 4. Scrolling
 ```json
 {
-  "type": "scroll",
+  "type": "mouse_scroll",
   "dx": 0.0,
-  "dy": 15.0
+  "dy": 3.5
 }
 ```
 
@@ -88,45 +91,21 @@ All control communications between client and server occur over a persistent Web
   "key": "enter"
 }
 ```
-*(Or `"type": "text", "text": "Hello World"` for string buffers).*
 
-### 6. Media Actions
+### 6. Media Controls
 ```json
 {
-  "type": "media_key",
+  "type": "media_control",
   "action": "play_pause"
 }
 ```
-*(Actions: `"play_pause"`, `"prev"`, `"next"`, `"vol_up"`, `"vol_down"`, `"mute"`, `"forward_10s"`, `"rewind_10s"`).*
+*(Supported actions: `play_pause`, `next`, `previous`, `volume_up`, `volume_down`, `mute`, `forward_10s`, `rewind_10s`)*
 
----
-
-## 🛠️ Building From Source
-
-### Android Client
-**Requirements:** JDK 17, Android SDK API 36.
-```bash
-cd android-app
-export JAVA_HOME="/path/to/jdk-17"
-
-# Build debug APK
-./gradlew assembleDebug
-
-# Build release App Bundle (AAB)
-./gradlew bundleRelease
+### 7. Dynamic Screen Stream Tiers
+```json
+{
+  "type": "set_quality",
+  "quality": "1600p"
+}
 ```
-
-### macOS Application
-**Requirements:** Python 3.9+, macOS 12+, Xcode Command Line Tools.
-```bash
-cd mac-app
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-
-# Run directly
-python3 gui.py
-
-# Package into standalone .app
-python3 setup.py py2app
-```
+*(Available tiers: `800p`, `1200p`, `1600p`, `2200p`)*

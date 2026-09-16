@@ -5,64 +5,68 @@
   <a href="Installation-and-Setup-TR"><b>🇹🇷 Türkçe</b></a>
 </p>
 
-Bu rehber, hem macOS sunucu uygulamasının hem de Android mobil istemcisinin kurulumunu ve ilk kez eşleştirilmesini adım adım açıklar.
+Bu rehber; macOS sunucusunu, iOS (iPhone/iPad) uygulamasını ve Android istemcisini kurmanız ve cihazları ilk kez birbirine bağlamanız için gereken tüm adımları içerir.
 
 ---
 
 ## 1. macOS Sunucu Kurulumu
 
-### Adım A: İndirme
-1. [Mac Remote Sürümler](https://github.com/ibrahimtemur/mac-remote/releases) sayfasına gidin.
-2. En güncel `MacRemote-macOS.zip` arşivini indirin.
-3. Zip dosyasını açarak `Mac Remote.app` uygulamasını çıkarın.
-4. `Mac Remote.app` dosyasını `/Applications` (Uygulamalar) klasörünüze taşıyın.
+### Adım A: İndirme & Yükleme
+1. [Mac Remote Sürümler (Releases)](https://github.com/ibrahimtemur/mac-remote-app/releases/latest) sayfasına gidin.
+2. En güncel `MacRemote-v1.3.0.dmg` dosyasını indirin.
+3. İndirilen DMG dosyasına çift tıklayın ve **Mac Remote.app** simgesini **Uygulamalar (Applications)** klasörüne sürükleyin.
+4. Uygulamayı başlatın.
 
-### Adım B: macOS Erişilebilirlik İzni (Zorunlu!)
-macOS üzerinde fare hareketi, tıklamalar ve klavye tuş vuruşlarını simüle etmek Erişilebilirlik izni gerektirir:
-1. **Mac Remote.app** uygulamasını açın.
-2. Ekranda izin uyarısı gelirse **Sistem Ayarlarını Aç** butonuna basın.
-3. **Sistem Ayarları > Gizlilik ve Güvenlik > Erişilebilirlik** bölümüne gidin.
-4. **Mac Remote** yanındaki anahtarı açık konuma getirin.
-5. İzin verildiğinde Mac Remote penceresindeki gösterge yeşile döner: `✓ Erişilebilirlik İzni: Verildi`.
-
-> [!IMPORTANT]
-> Erişilebilirlik izni verilmezse, imleç ve klavye kontrolleri macOS güvenlik ilkeleri tarafından engellenir.
+### Adım B: macOS İzinleri (Zorunlu!)
+İmleci hareket ettirmek, tıklama/klavye komutlarını iletmek ve ekranı canlı aktarmak için macOS iki izin gerektirir:
+1. **Erişilebilirlik (Accessibility):**
+   - **Sistem Ayarları > Gizlilik ve Güvenlik > Erişilebilirlik** bölümüne gidin.
+   - **Mac Remote** yanındaki anahtarı açık konuma getirin.
+2. **Ekran Kaydı (Screen Recording):**
+   - **Sistem Ayarları > Gizlilik ve Güvenlik > Ekran Kaydı** bölümünde Mac Remote'un ekranı yayınlamasına izin verin.
+3. İzinler verildiğinde Mac Remote üzerindeki gösterge yeşile döner: `✓ Erişilebilirlik İzni: Verildi`.
 
 ---
 
-## 2. Android İstemci Kurulumu
+## 2. iOS İstemci Kurulumu (iPhone & iPad)
 
-### Seçenek 1: Google Play Store (Kapalı Test / Herkese Açık)
-1. Test grubuna katılın veya doğrudan Google Play'den indirin.
-2. Uygulama güncellemeleri otomatik olarak Play Store üzerinden alınacaktır.
+1. Mac Remote uygulamasını Apple **App Store** veya **TestFlight** üzerinden yükleyin.
+2. iPhone veya iPad'inizde uygulamayı açın.
+3. Sorulursa, yerel ağdaki Mac'inizi Bonjour ile otomatik algılayabilmesi için **Yerel Ağ (Local Network)** iznine onay verin.
+
+---
+
+## 3. Android İstemci Kurulumu
+
+### Seçenek 1: Google Play Store
+Google Play üzerinden yükleyerek otomatik güncellemelerden yararlanın.
 
 ### Seçenek 2: Doğrudan APK İndirme (GitHub Releases)
-1. Android cihazınızdan [GitHub Releases](https://github.com/ibrahimtemur/mac-remote/releases) sayfasına gidin ve `MacRemote-Android.apk` dosyasını indirin.
-2. İndirilen `.apk` dosyasını açıp **Yükle** butonuna dokunun (Tarayıcınız izin isterse "Bilinmeyen uygulamaları yükle" iznini verin).
+1. Android cihazınızdan [GitHub Releases](https://github.com/ibrahimtemur/mac-remote-app/releases/latest) sayfasına gidin ve `MacRemote-Android-v1.3.0.apk` dosyasını indirin.
+2. İndirilen `.apk` dosyasına dokunun ve **Yükle** deyin.
 
 ---
 
-## 3. İlk Eşleştirme (Yerel Wi-Fi)
+## 4. İlk Keşif & Bağlantı (Yerel Wi-Fi)
 
 ```mermaid
 sequenceDiagram
     autonumber
     actor Kullanici as Kullanıcı
-    participant Android as Android Uygulaması
-    participant Mac as macOS Sunucusu (Port 8080)
+    participant Mobil as Mobil Uygulama (iOS / Android)
+    participant Mac as macOS Sunucu (Port 8765)
     
-    Kullanici->>Mac: Uygulamayı Aç & "Sunucuyu Başlat"a Bas
-    Mac->>Mac: 4 Haneli PIN Göster (örn. 4530) & mDNS Yayını Yap
-    Kullanici->>Android: Aynı Wi-Fi Ağında Uygulamayı Aç
-    Android->>Android: mDNS ile Mac'i Otomatik Bul
-    Kullanici->>Android: Bulunan Mac'i Seç & PIN'i Gir
-    Android->>Mac: PIN ile WebSocket Bağlantısı Kur
-    Mac-->>Android: Bağlantı Onaylandı
-    Android->>Kullanici: Trackpad & Ekran Kontrolünü Aç
+    Kullanici->>Mac: Uygulamayı Başlat & "Sunucuyu Başlat"a Tıkla
+    Mac->>Mac: 4 Haneli PIN'i Göster & Bonjour Yayını Yap (_macremote._tcp)
+    Kullanici->>Mobil: Aynı Wi-Fi Ağındayken Uygulamayı Aç
+    Mobil->>Mobil: Bonjour ile Mac'i Otomatik Algıla
+    Kullanici->>Mobil: Listelenen Mac'e Tıkla & PIN'i Gir
+    Mobil->>Mac: Bağlan & PIN Doğrulaması Gönder
+    Mac-->>Mobil: Doğrulama Başarılı
+    Mobil->>Mac: Hareket / Dokunma / Tuş Komutları İlet
+    Mac-->>Mobil: Canlı JPEG Ekran Akışı Gönder (Yansıtma)
 ```
 
-1. **Aynı Ağda Olun:** Mac'inizin ve telefonunuzun **aynı Wi-Fi ağına** bağlı olduğundan emin olun.
-2. **Mac Sunucusunu Başlatın:** Mac Remote'u açıp **Sunucuyu Başlat** butonuna basın. Ekranda 4 haneli güvenlik PIN'i belirecektir.
-3. **Android'i Açın:** Telefonunuzdaki Mac Remote uygulamasını açın.
-4. **Otomatik Keşif:** Mac'iniz **Bulunan Mac Bilgisayarları** listesinde hemen görünecektir.
-5. **Bağlanın:** Mac adına dokunun, ekrandaki 4 haneli PIN'i girin ve **Bağlan** butonuna basın!
+1. Mac'inizde **Sunucuyu Başlat** butonuna tıklayın. 4 haneli bir PIN belirecektir.
+2. Aynı Wi-Fi ağındaki mobil uygulamanızı açın. Mac'iniz otomatik olarak listelenecektir.
+3. Mac'inize dokunun, 4 haneli PIN'i girin ve kontrolün tadını çıkarın!
