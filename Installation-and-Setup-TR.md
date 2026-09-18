@@ -13,7 +13,7 @@ Bu rehber; macOS sunucusunu, iOS (iPhone/iPad) uygulamasını ve Android istemci
 
 ### Adım A: İndirme & Yükleme
 1. [Mac Remote Sürümler (Releases)](https://github.com/ibrahimtemur/mac-remote-app/releases/latest) sayfasına gidin.
-2. En güncel `MacRemote-v1.3.0.dmg` dosyasını indirin.
+2. En güncel `MacRemote-v1.4.0.dmg` dosyasını indirin.
 3. İndirilen DMG dosyasına çift tıklayın ve **Mac Remote.app** simgesini **Uygulamalar (Applications)** klasörüne sürükleyin.
 4. Uygulamayı başlatın.
 
@@ -42,7 +42,7 @@ Bu rehber; macOS sunucusunu, iOS (iPhone/iPad) uygulamasını ve Android istemci
 Google Play üzerinden yükleyerek otomatik güncellemelerden yararlanın.
 
 ### Seçenek 2: Doğrudan APK İndirme (GitHub Releases)
-1. Android cihazınızdan [GitHub Releases](https://github.com/ibrahimtemur/mac-remote-app/releases/latest) sayfasına gidin ve `MacRemote-Android-v1.3.0.apk` dosyasını indirin.
+1. Android cihazınızdan [GitHub Releases](https://github.com/ibrahimtemur/mac-remote-app/releases/latest) sayfasına gidin ve `MacRemote-Android-v1.4.0.apk` dosyasını indirin.
 2. İndirilen `.apk` dosyasına dokunun ve **Yükle** deyin.
 
 ---

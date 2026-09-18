@@ -13,7 +13,7 @@ This guide walks you through installing the macOS host server application, the i
 
 ### Step A: Download & Install
 1. Head over to the [Mac Remote Releases](https://github.com/ibrahimtemur/mac-remote-app/releases/latest) page.
-2. Download the latest signed `MacRemote-v1.3.0.dmg` file.
+2. Download the latest signed `MacRemote-v1.4.0.dmg` file.
 3. Open the `.dmg` file and drag **Mac Remote.app** into your `/Applications` folder.
 4. Launch **Mac Remote** from your Applications folder.
 
@@ -42,7 +42,7 @@ To simulate mouse movements, clicks, keystrokes, and stream screen frames, macOS
 Download directly from Google Play for automatic updates and background optimization.
 
 ### Option 2: Direct APK Download (GitHub Releases)
-1. On your Android device, download `MacRemote-Android-v1.3.0.apk` from [GitHub Releases](https://github.com/ibrahimtemur/mac-remote-app/releases/latest).
+1. On your Android device, download `MacRemote-Android-v1.4.0.apk` from [GitHub Releases](https://github.com/ibrahimtemur/mac-remote-app/releases/latest).
 2. Open the downloaded `.apk` and tap **Install** (allow "Install Unknown Apps" if prompted by your browser).
 
 ---
