@@ -17,7 +17,7 @@ Whether you are presenting slides across a conference room, relaxing on your cou
 - **🖐️ Natural Multi-Touch Gestures:** Precise cursor gliding, two-finger scrolling, right-click, double-click drag, and text selection.
 - **🖥️ Real-time Screen Streaming:** Live desktop screen preview with variable adaptive quality (Fast 800p up to Ultra 2200p).
 - **⌨️ Integrated Keyboard & Shortcuts:** Full mobile keyboard input, space, backspace, enter, and special function keys.
-- **🌐 Global Internet Access:** Optional built-in secure tunneling via Ngrok (`wss://`) for connecting outside your local network without port forwarding.
+- **🌐 Global Internet Access:** Optional built-in reverse tunnel via Bore (`ws://`) with real-time QR code generation for connecting outside your local network without port forwarding.
 - **🔒 Privacy First & Apple Notarized:** All local communications stay within your LAN. The macOS server is signed with an official Apple Developer ID and notarized by Apple.
 - **🌐 Bilingual UI:** Full native support for both **English** and **Turkish (Türkçe)** with persistent language preferences.
 
@@ -28,7 +28,7 @@ Whether you are presenting slides across a conference room, relaxing on your cou
 | Section | Description |
 | :--- | :--- |
 | [📦 **Installation & Setup**](Installation-and-Setup) | Step-by-step installation for macOS (DMG), iOS (App Store/TestFlight), and Android, plus permissions. |
-| [🌐 **Remote Access & Ngrok**](Remote-Access-and-Ngrok) | How to configure external internet connectivity and auth tokens. |
+| [🌐 **Remote Access & WAN Tunnel**](Remote-Access-and-WAN) | How to use external internet connectivity, reverse tunnels, and QR code pairing. |
 | [🖐️ **Gestures & Controls**](Gestures-and-Controls) | Master touch gestures, keyboard actions, and presentation shortcuts. |
 | [🔧 **Troubleshooting & FAQ**](Troubleshooting-and-FAQ) | Solutions for common connection issues, firewall blocks, and permissions. |
 | [🏗️ **Architecture & Protocols**](Architecture-and-Development) | Deep dive into WebSocket JSON protocols, multi-platform architecture, and specifications. |

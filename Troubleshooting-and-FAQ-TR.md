@@ -14,13 +14,13 @@ Mac Remote kullanırken karşılaşabileceğiniz en yaygın sorular ve çözüml
 ### S1: Telefonum Mac'imi otomatik olarak bulamıyor.
 **Kontrol Listesi:**
 1. **Aynı Wi-Fi Kontrolü:** Mac'inizin ve telefonunuzun **birebir aynı Wi-Fi ağına** bağlı olduğundan emin olun.
-2. **Misafir Ağı / AP İzolasyonu:** Halka açık, otel veya misafir Wi-Fi ağlarında cihazların birbiriyle konuşmasını engelleyen *AP İzolasyonu* açık olabilir. Bu durumda **Ngrok** modunu kullanın.
+2. **Misafir Ağı / AP İzolasyonu:** Halka açık veya otel Wi-Fi ağlarında cihazların birbiriyle konuşmasını engelleyen *AP İzolasyonu* açık olabilir. Bu durumda **WAN Tüneli** modunu kullanın.
 3. **macOS Güvenlik Duvarı:**
    - **Sistem Ayarları > Ağ > Güvenlik Duvarı** bölümüne gidin.
    - `Mac Remote.app` için gelen bağlantılara izin verildiğinden emin olun.
 4. **Manuel Bağlantı:** Mac'inizin yerel IP adresiyle doğrudan bağlanabilirsiniz:
    - Mac'inizde IP adresinize bakın (örn: `192.168.1.50`).
-   - Android uygulamasında Manuel Bağlantı alanına `ws://192.168.1.50:8080` yazın.
+   - Mobil uygulamada Manuel Bağlantı alanına `ws://192.168.1.50:8765` yazın.
 
 ---
 
@@ -34,16 +34,18 @@ Mac Remote kullanırken karşılaşabileceğiniz en yaygın sorular ve çözüml
 
 ---
 
-### S3: Ngrok hata veriyor (`Ngrok Error: ...`).
+### S3: WAN bağlantısı kurulamıyor veya hata veriyor.
 **Olası Nedenler:**
-1. **AuthToken Eksik:** [ngrok.com](https://ngrok.com) hesabınızdan aldığınız belirtecin geçerli olduğunu kontrol edin.
-2. **Birden Fazla Tünel:** Ücretsiz Ngrok hesabı aynı anda 1 aktif tünele izin verir. Bilgisayarda başka bir ngrok işlemi açıksa kapatın.
+1. **Güvenlik Duvarı:** Bulunduğunuz yerel ağ giden TCP tünel portunu (7835) engelliyor olabilir.
+2. **Sunucu Bakımı:** Tünel sunucusu kısa süreli bakımda olabilir.
+3. **Sunucu Başlatılmadı:** Mac'te "Sunucuyu Başlat" butonuna bastığınızdan ve ekranda port içeren adresin belirdiğinden emin olun.
 
 ---
 
 ### S4: Verilerim güvende mi? Tuş vuruşlarım kaydediliyor mu?
 **Cevap: Kesinlikle güvende.**
-- Yerel bağlantılar doğrudan modeminiz üzerinden cihazlar arası (P2P) gerçekleşir.
-- Hiçbir analitik, izleyici veya harici sunucuya veri gönderilmez.
-- Ngrok kullanıldığında trafik uçtan uca TLS (`wss://`) ile şifrelenir.
+- Yerel bağlantılar doğrudan Wi-Fi ağınız üzerinden cihazlar arası gerçekleşir.
+- Hiçbir analitik, izleyici veya harici sunucuya veri gönderilmez; tuşlar kaydedilmez.
+- WAN tüneli kullanıldığında veriler izole bir ters tünelden akar, sunucuda saklanmaz.
 - Tüm kaynak kodları MIT lisansı altında tamamen açıktır.
+

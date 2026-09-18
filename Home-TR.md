@@ -17,7 +17,7 @@
 - **🖐️ Doğal Çoklu Dokunma (Multi-Touch) Hareketleri:** Hassas imleç kontrolü, iki parmakla akıcı kaydırma, sağ tıklama, çift dokunup sürükleme ve metin seçimi.
 - **🖥️ Gerçek Zamanlı Ekran Akışı:** Ayarlanabilir kalitede (Hızlı 800p'den Ultra HD 2200p'ye) canlı masaüstü ekran önizlemesi.
 - **⌨️ Entegre Klavye & Kısayollar:** Tam mobil klavye girişi, boşluk, geri silme, enter ve özel fonksiyon tuşları.
-- **🌐 Küresel İnternet Erişimi:** Modem port ayarı gerekmeden Ngrok (`wss://`) üzerinden isteğe bağlı güvenli tünelleme ile uzaktan erişim.
+- **🌐 Küresel İnternet Erişimi:** Modem port ayarı gerekmeden Bore (`ws://`) ve anlık dinamik QR kod üretimi üzerinden uzaktan erişim.
 - **🔒 Gizlilik Odaklı & Apple Onaylı:** Tüm yerel iletişimler yerel ağınızda (LAN) kalır. macOS sunucusu resmi Apple Developer ID ile imzalanmış ve Apple tarafından taranıp onaylanmıştır (Notarized).
 - **🌐 Çift Dilli Arayüz:** Hem **Türkçe** hem de **İngilizce** için kalıcı dil tercihli tam yerel destek.
 
@@ -28,7 +28,7 @@
 | Bölüm | Açıklama |
 | :--- | :--- |
 | [📦 **Kurulum & Başlangıç**](Installation-and-Setup-TR) | macOS (DMG), iOS (App Store/TestFlight) ve Android için adım adım kurulum ve izinler. |
-| [🌐 **Uzaktan Erişim & Ngrok**](Remote-Access-and-Ngrok-TR) | Harici internet bağlantısı ve yetkilendirme token ayarları. |
+| [🌐 **Uzaktan Erişim & WAN Tüneli**](Remote-Access-and-WAN-TR) | Harici internet bağlantısı, ters tünel ve QR kod ile eşleştirme. |
 | [🖐️ **Hareketler & Kontroller**](Gestures-and-Controls-TR) | Dokunma hareketleri, klavye kullanımı ve sunum kısayolları. |
 | [🔧 **Sorun Giderme & SSS**](Troubleshooting-and-FAQ-TR) | Bağlantı sorunları, güvenlik duvarı engelleri ve izin çözümleri. |
 | [🏗️ **Mimari & Protokoller**](Architecture-and-Development-TR) | WebSocket JSON protokolleri, çok platformlu sistem mimarisi ve teknik detaylar. |

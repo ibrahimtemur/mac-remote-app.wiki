@@ -5,6 +5,9 @@
   <a href="Remote-Access-and-Ngrok-TR"><b>🇹🇷 Türkçe</b></a>
 </p>
 
+> [!NOTE]
+> **v1.4.0 ile Kullanımdan Kaldırıldı:** Mac Remote, Ngrok bağımlılığından tamamen çıkarak kendi barındırdığımız izole ters tünel mimarisine geçmiştir. Lütfen güncel dokümantasyonu inceleyin: **[Uzaktan Erişim & WAN Ters Tünel](Remote-Access-and-WAN-TR)**.
+
 Mac Remote, telefonunuz hücresel verideyken (4G/5G) veya ev/ofis dışındaki farklı bir Wi-Fi ağına bağlıyken bile Mac'inizi kontrol edebilmeniz için **Ngrok** tünel teknolojisini destekler.
 
 ---

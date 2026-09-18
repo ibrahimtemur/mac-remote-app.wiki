@@ -5,6 +5,8 @@
   <a href="Remote-Access-and-Ngrok-TR"><b>🇹🇷 Türkçe</b></a>
 </p>
 
+> [!NOTE]
+> **Deprecated in v1.4.0:** Mac Remote has migrated from Ngrok to an isolated self-hosted reverse tunnel. Please see the updated documentation: **[Remote Access & WAN Reverse Tunnel](Remote-Access-and-WAN)**.
 
 Mac Remote features native integration with **Ngrok** to allow control of your Mac even when your mobile phone is on cellular data (4G/5G) or connected to a different Wi-Fi network outside your home or office.
 

@@ -34,7 +34,7 @@ graph TD
         mDNS[Zeroconf / Bonjour Service (_macremote._tcp)]
         InputCtrl[Input Controller (CoreGraphics & Quartz)]
         ScreenCap[Screen Capture (MSS / CoreGraphics)]
-        Tunnel[PyNgrok Encrypted Bridge]
+        Tunnel[Bore Isolated Reverse Tunnel (VPS)]
         
         WSServer --> InputCtrl
         WSServer --> ScreenCap
@@ -49,7 +49,7 @@ graph TD
 
 ## 📡 WebSocket Protocol Specification
 
-All control communications between mobile clients and the macOS server occur over a persistent WebSocket connection (`ws://` on LAN or `wss://` via Ngrok TLS) on port **8765** using lightweight JSON payloads:
+All control communications between mobile clients and the macOS server occur over a persistent WebSocket connection (`ws://` on LAN or `ws://` via dedicated WAN reverse tunnel) on port **8765** using lightweight JSON payloads:
 
 ### 1. Authentication Handshake
 ```json

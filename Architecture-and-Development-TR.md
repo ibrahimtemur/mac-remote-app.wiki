@@ -34,7 +34,7 @@ graph TD
         mDNS[Zeroconf / Bonjour Yayını (_macremote._tcp)]
         InputCtrl[Girdi Yöneticisi (CoreGraphics & Quartz)]
         ScreenCap[Ekran Yakalama (MSS / CoreGraphics)]
-        Tunnel[PyNgrok Şifreli Tünel Köprüsü]
+        Tunnel[Bore İzole Ters Tünel (VPS)]
         
         WSServer --> InputCtrl
         WSServer --> ScreenCap
@@ -49,7 +49,7 @@ graph TD
 
 ## 📡 WebSocket Protokol Tanımı
 
-Mobil istemciler ile macOS sunucusu arasındaki tüm kontrol iletişimi, **8765** portu üzerinden kalıcı bir WebSocket bağlantısı (`ws://` veya Ngrok ile `wss://`) ve hafif JSON yükleriyle gerçekleşir:
+Mobil istemciler ile macOS sunucusu arasındaki tüm kontrol iletişimi, **8765** portu üzerinden kalıcı bir WebSocket bağlantısı (`ws://` yerel ağda veya WAN tüneliyle `ws://`) ve hafif JSON yükleriyle gerçekleşir:
 
 ### 1. Kimlik Doğrulama El Sıkışması
 ```json
