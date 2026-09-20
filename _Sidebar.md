@@ -17,6 +17,6 @@
 
 ---
 ### 🔗 Links / Bağlantılar
-- [GitHub Repository](https://github.com/ibrahimtemur/mac-remote)
-- [Releases / Sürümler](https://github.com/ibrahimtemur/mac-remote/releases)
-- [Privacy Policy / Gizlilik](https://ibrahimtemur.github.io/mac-remote/privacy-policy.html)
+- [GitHub Repository](https://github.com/ibrahimtemur/mac-remote-app)
+- [Releases / Sürümler](https://github.com/ibrahimtemur/mac-remote-app/releases)
+- [Privacy Policy / Gizlilik](https://ibrahimtemur.github.io/mac-remote-app/privacy-policy.html)
