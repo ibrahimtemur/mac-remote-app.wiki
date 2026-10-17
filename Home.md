@@ -1,9 +1,11 @@
 # 🍏 Welcome to the Mac Remote Wiki
 
-<p align="center">
-  <a href="Home"><b>🇬🇧 English</b></a> •
-  <a href="Home-TR"><b>🇹🇷 Türkçe</b></a>
-</p>
+<div align="center">
+  <a href="Home"><img src="https://flagcdn.com/w20/gb.png" width="20" alt="EN"> <strong>English</strong></a> • 
+  <a href="Home-TR"><img src="https://flagcdn.com/w20/tr.png" width="20" alt="TR"> <strong>Türkçe</strong></a>
+</div>
+
+<br>
 
 **Mac Remote** is a zero-configuration, ultra-low latency remote control suite that turns your **iPhone, iPad, or Android device** into a powerful wireless trackpad, keyboard, and presentation controller for macOS.
 
@@ -19,7 +21,7 @@ Whether you are presenting slides across a conference room, relaxing on your cou
 - **⌨️ Integrated Keyboard & Shortcuts:** Full mobile keyboard input, space, backspace, enter, and special function keys.
 - **🌐 Global Internet Access:** Optional built-in reverse tunnel via Bore (`ws://`) with real-time QR code generation for connecting outside your local network without port forwarding.
 - **🔒 Privacy First & Apple Notarized:** All local communications stay within your LAN. The macOS server is signed with an official Apple Developer ID and notarized by Apple.
-- **🌐 Bilingual UI:** Full native support for both **English** and **Turkish (Türkçe)** with persistent language preferences.
+- **🌍 Bilingual UI:** Full native support for both **English** and **Turkish (Türkçe)** with persistent language preferences.
 
 ---
 
@@ -36,6 +38,7 @@ Whether you are presenting slides across a conference room, relaxing on your cou
 ---
 
 ## 📱 Supported Platforms
+
 - **macOS Host:** macOS Monterey (12.0) or later (Apple Silicon M1/M2/M3/M4 & Intel), distributed as an Apple Developer ID signed & notarized DMG.
 - **iOS Client:** iOS 16.0 or later (native SwiftUI for iPhone & iPad).
 - **Android Client:** Android 8.0 (API 26) through Android 16 (API 36+), including tablets & foldable devices.
